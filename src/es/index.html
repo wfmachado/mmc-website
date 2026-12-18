@@ -150,6 +150,8 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
 .detail__photo { width: 100%; aspect-ratio: 3 / 2; }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); }
 .wordmark img { width: auto; height: 44px; }
+.wordmark img.wordmark__logo { height: 62px; width: auto; }
+@media (max-width: 40rem) { .wordmark img.wordmark__logo { height: 46px; } }
 .foot__logo { width: 220px; height: auto; margin-bottom: var(--space-xs); }
 @media (max-width: 40rem) { .wordmark img { height: 36px; } }
 .statement__sub { margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); }
@@ -261,7 +263,7 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
   </div>
   <div class="bar">
     <div class="container bar__inner">
-      <a class="wordmark" href="#main" aria-label="Machados Management &amp; Consulting"><img src="../images/mmc-monogram.png" width="140" height="104" alt=""><span>Machados Management &amp; Consulting</span></a>
+      <a class="wordmark" href="#main" aria-label="Machados Management &amp; Consulting"><img class="wordmark__logo" src="../images/mmc-lockup.png" width="670" height="112" alt=""></a>
       <a class="btn btn--card" href="#request">Solicitar una consulta</a>
     </div>
   </div>
