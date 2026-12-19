@@ -162,6 +162,8 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
 .flag { width: 20px; height: 14px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.18); }
 .foot .flag { box-shadow: 0 0 0 1px oklch(20% 0.01 35 / 0.15); }
 .banner__inner { justify-content: flex-end; }
+.detail__tabs button { scroll-margin-top: calc(var(--bar-h) + var(--space-sm)); }
+.detail__tabs .detail__panels { padding-block: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .foot__logo { width: 220px; height: auto; margin-bottom: var(--space-xs); }
 @media (max-width: 40rem) { .wordmark img { height: 36px; } }
 .statement__sub { margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); }
@@ -413,17 +415,25 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
   const show = (key, focus) => {
     tabs.forEach((b) => { const on = b.id === 'tab-' + key; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     document.querySelectorAll('.detail__panel').forEach((p) => { p.hidden = p.id !== 'svc-' + key; });
+    current = key; place();
   };
+  // on phones the description opens right under the tapped service, like an accordion
+  const narrow = matchMedia('(max-width: 60rem)');
+  const panels = document.querySelector('.detail__panels'), grid = panels.parentNode;
+  let current;
+  const place = () => { if (narrow.matches) document.getElementById('tab-' + current).after(panels); else if (panels.parentNode !== grid) grid.appendChild(panels); };
+  narrow.addEventListener('change', place);
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   show(tabs[0].id.slice(4));
   tabs.forEach((b, i) => {
-    b.addEventListener('click', () => show(b.id.slice(4)));
+    b.addEventListener('click', () => { show(b.id.slice(4)); if (narrow.matches) b.scrollIntoView({ block: 'start', behavior: smooth() }); });
     b.addEventListener('keydown', (ev) => {
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
       if (!d) return; ev.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].id.slice(4), true);
     });
   });
   document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', (ev) => {
-    ev.preventDefault(); show(a.dataset.tab); document.getElementById('detail-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ev.preventDefault(); show(a.dataset.tab); (narrow.matches ? document.getElementById('tab-' + a.dataset.tab) : document.getElementById('detail-h')).scrollIntoView({ block: 'start', behavior: smooth() });
   }));
 
   const select = document.getElementById('f-service');
