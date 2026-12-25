@@ -449,8 +449,8 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
     if (!form.dataset.endpoint) { help.textContent = form.dataset.notSent; return; }
     const btn = form.querySelector('[type=submit]');
     btn.setAttribute('aria-busy', 'true');
-    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-      .then((r) => { help.textContent = r.ok ? form.dataset.sent : form.dataset.failed; })
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then((r) => { help.textContent = r.ok ? form.dataset.sent : form.dataset.failed; if (r.ok) form.reset(); })
       .catch(() => { help.textContent = form.dataset.failed; })
       .finally(() => btn.removeAttribute('aria-busy'));
   });
