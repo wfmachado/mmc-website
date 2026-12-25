@@ -259,6 +259,21 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
 @media (prefers-reduced-motion: reduce) { .site-head, .btn, .groove label, .detail__tabs button { transition: none; } .btn:hover, .btn:active { transform: none; } }
 @media (max-height: 56rem) { .request__intro { position: static; } }
 
+.offer { padding-block: var(--section-gap-s) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.offer__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+.offer h2 { max-width: 14ch; }
+.offer__price { margin-top: var(--space-xl); font: 600 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.offer__once { margin-top: var(--space-sm); color: var(--color-muted); }
+.offer__note { margin-block: var(--space-xl); color: var(--color-ink-2); max-width: 40ch; }
+.about { padding-block: var(--section-gap-s) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.about__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.about__photo { aspect-ratio: 4 / 5; overflow: hidden; }
+.about__label { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.about h2 { margin-top: var(--space-sm); }
+.about__role { margin-top: var(--space-xs); color: var(--color-muted); }
+.about__text { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); max-width: 56ch; }
+.about__text p { font-size: var(--text-lead); line-height: 1.45; }
+@media (max-width: 60rem) { .offer__grid, .about__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .about__photo { max-width: 360px; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -355,6 +370,34 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
     </div>
   </section>
 
+  <section class="offer" id="diagnostic" aria-labelledby="offer-h">
+    <div class="container offer__grid">
+      <div>
+        <h2 id="offer-h">Office diagnostic</h2>
+        <p class="offer__price">$297</p>
+        <p class="offer__once">One-time fee</p>
+        <p class="offer__note">The first 15-minute call is free. If you start an implementation project within 30 days, the $297 is credited in full.</p>
+        <a class="btn btn--ink" href="#request" data-service="diagnostic">Book a diagnostic</a>
+      </div>
+      <article class="sheet stock" aria-label="Office diagnostic">
+        <p class="sheet__title">What's included</p>
+        <ol class="agenda"><li><span class="fig">1</span>A diagnostic meeting of up to 90 minutes</li><li><span class="fig">2</span>A review of your office and operations processes</li><li><span class="fig">3</span>Where time and money are being lost</li><li><span class="fig">4</span>A look at your financial controls</li><li><span class="fig">5</span>Where automation and AI can help</li><li><span class="fig">6</span>A written action plan for your business</li></ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="container about__grid">
+      <div class="photo about__photo" data-slot="wesley" data-alt="Portrait of Wesley Machado, founder of Machados Management &amp; Consulting"><img src="images/wesley.jpg" width="800" height="1000" alt="Portrait of Wesley Machado, founder of Machados Management &amp; Consulting" loading="lazy" decoding="async"></div>
+      <div>
+        <p class="about__label">About</p>
+        <h2 id="about-h">Wesley Machado</h2>
+        <p class="about__role">Founder and consultant</p>
+        <div class="about__text"><p>I have a degree in accounting and more than 18 years of experience in the construction industry in the United States, working in project management, cost control and operations.</p><p>I started Machados Management &amp; Consulting to help businesses organize their office work, keep their numbers under control, and put automation and AI to work.</p><p>My goal is to turn complicated operations into simple, efficient processes.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="statement" aria-label="Language">
     <div class="container"><p>Serving Manhattan, Brooklyn, Queens, the Bronx and Staten Island.</p><p class="statement__sub">In English, Spanish and Portuguese.</p></div>
   </section>
@@ -378,7 +421,7 @@ html:not(.js) .detail__panels { display: grid; gap: var(--space-lg); }
         <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
         <div class="field wide"><label for="f-service">Service</label>
             <select id="f-service" name="service">
-              <option value="unsure">Not sure yet</option><option value="ai">AI Tools & Automation</option>
+              <option value="unsure">Not sure yet</option><option value="diagnostic">Office diagnostic ($297)</option><option value="ai">AI Tools & Automation</option>
               <option value="coordination">Construction Project Coordination</option>
               <option value="field-reports">Field Reporting &amp; Documentation</option>
               <option value="punch-list">Punch List &amp; Closeout Management</option>
