@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://machadosmc.com/</loc></url>
-  <url><loc>https://machadosmc.com/es/</loc></url>
-  <url><loc>https://machadosmc.com/pt/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://machadosmc.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://machadosmc.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://machadosmc.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://machadosmc.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://machadosmc.com/"/>
+  </url>
+  <url>
+    <loc>https://machadosmc.com/es/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://machadosmc.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://machadosmc.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://machadosmc.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://machadosmc.com/"/>
+  </url>
+  <url>
+    <loc>https://machadosmc.com/pt/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://machadosmc.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://machadosmc.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://machadosmc.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://machadosmc.com/"/>
+  </url>
 </urlset>

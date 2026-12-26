@@ -20,8 +20,11 @@ if cfg['domain']:
     d = cfg['domain']
     open(os.path.join(out, 'CNAME'), 'w').write(d + '\n')
     open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{d}/sitemap.xml\n')
-    urls = ''.join(f'  <url><loc>https://{d}/{x}</loc></url>\n' for x in ['', 'es/', 'pt/'])
+    import datetime
+    today = datetime.date.today().isoformat()
+    alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="https://{d}/{x}"/>\n' for l, x in [('en', ''), ('es', 'es/'), ('pt', 'pt/'), ('x-default', '')])
+    urls = ''.join(f'  <url>\n    <loc>https://{d}/{x}</loc>\n    <lastmod>{today}</lastmod>\n{alts}  </url>\n' for x in ['', 'es/', 'pt/'])
     open(os.path.join(out, 'sitemap.xml'), 'w').write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n')
 open(os.path.join(out, '.nojekyll'), 'w').close()
 print('built docs/ |', cfg['domain'] or 'no domain yet', '|', cfg['phone'], '| form:', cfg['form_endpoint'] or 'not connected')
